@@ -1,0 +1,290 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-29 웹사이트 디자인·UI 보고서</title><style>*{box-sizing:border-box}body{margin:0;background:var(--bg,#f5f3ed);color:var(--fg,#21231e);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}a{color:inherit;text-underline-offset:4px}button,select{font:inherit}button{cursor:pointer;border:1px solid currentColor;padding:8px 14px;background:transparent;color:inherit;border-radius:6px}button:hover,a:hover{opacity:.7}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4789ff;outline-offset:3px}.shell{max-width:1280px;margin:auto;padding:38px}nav{display:flex;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.08em;border-bottom:1px solid #8886;padding-bottom:15px}header{padding:44px 0 26px}h1{font-size:clamp(36px,6vw,76px);letter-spacing:-.06em;line-height:1.08;margin:14px 0 20px}h2{font-size:28px;line-height:1.2;margin:10px 0 18px;overflow-wrap:anywhere}p{margin:10px 0}.eyebrow,.label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.lede{max-width:700px;color:var(--muted,#64665f)}.stats{display:flex;gap:30px;padding:20px 0;border-top:1px solid #8886;border-bottom:1px solid #8886;flex-wrap:wrap}.stats strong{font-size:27px;display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:22px 0}.toolbar .active{background:var(--fg,#21231e);color:var(--bg,#f5f3ed)}.cards{display:grid;gap:20px}.card{min-width:0;border:1px solid #8886;padding:26px;background:var(--paper,#fff9)}.card .meta{font-size:12px;color:var(--muted,#64665f)}.ordinal{font-size:12px}.angle{font-weight:650}.insight{border-left:3px solid var(--accent,#799b53);padding-left:14px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.tags span{font-size:10px;border:1px solid #8885;padding:2px 7px;border-radius:20px}.art{display:none}.card footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;font-size:12px}summary{cursor:pointer;font-size:13px}details{margin-top:18px}aside{margin-top:30px;padding:20px;border:1px solid #8886;font-size:12px;color:var(--muted,#64665f)}.mode-note{font-size:12px;margin-top:22px}.hidden{display:none!important}.page-controls{display:none} @media(max-width:680px){.shell{padding:20px}.stats{gap:20px}header{padding-top:26px}.card{padding:20px}h2{font-size:25px}.cards{grid-template-columns:1fr!important}.toolbar{gap:7px}button{padding:7px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{--bg:#e7e6e1;--paper:#fff;--accent:#2e4241}.shell{max-width:950px}h1{font-size:52px;font-family:Georgia,serif}.card{border:0;box-shadow:0 3px 10px #0001;padding:48px;margin-top:15px}.card h2{font-size:42px;border-bottom:1px solid #bbb;padding-bottom:22px}.ordinal{letter-spacing:.2em}.insight{background:#edf3f1;padding:20px;border:0}details{border-top:1px solid #ddd;padding-top:20px}body{--bg:#f2f0e8;--fg:#181818;--paper:#fff;--accent:#ee3924}.eyebrow,.label,.ordinal{color:#ee3924}.insight{background:#fcf0ec}.card h2{border-color:#181818}.card footer{border-top:1px solid #ddd;padding-top:20px}.reference-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.visit-link{color:#ee3924;font-weight:700}.reference-address{flex-basis:100%;overflow-wrap:anywhere;color:#64665f}.toolbar .active{background:#ee3924;border-color:#ee3924;color:#fff}a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#ee3924}.awards-section{background:#181818;color:#f2f0e8;margin:34px 0 50px;padding:30px;border-top:5px solid #ee3924}.awards-section>h2{font-size:38px;margin:12px 0}.awards-intro,.award-status{color:#c8c6bf;font-size:12px}.award-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.award-card{background:#262626;padding:24px;margin:20px 0 0;box-shadow:none;border:1px solid #444}.award-card h2{font-size:30px;border-color:#555;padding-bottom:18px}.award-card .meta,.award-card .reference-address{color:#c8c6bf}.award-card .insight{background:#333}.award-card .ordinal{display:none}.award-card footer{border-color:#555}.award-card .label,.award-card .visit-link{color:#ff988b}.award-badge{display:inline-block;background:#ee3924;padding:5px 9px;font-size:11px;font-weight:700;letter-spacing:.03em;color:white}.award-date{font-size:12px;color:#c8c6bf}.award-status{margin-top:20px}.section-title{border-top:3px solid #ee3924;padding-top:20px}.section-title p,.split-summary{font-size:13px;color:#64665f}@media(max-width:680px){.awards-section{padding:22px 16px}.award-grid{grid-template-columns:1fr}.award-card h2{font-size:28px}.awards-section>h2{font-size:32px}}@media print{.awards-section,.award-card{background:white;color:black}.award-grid{display:block}.awards-intro,.award-status,.award-date,.award-card .meta,.award-card .reference-address{color:#444}.award-card .insight{background:#eee}}
+@media(max-width:680px){.card{padding:24px}.card h2{font-size:32px}}@media print{body{background:white}.shell{max-width:none;padding:0}nav,.toolbar,button{display:none}.card{box-shadow:none;break-inside:avoid;padding:24px 0}details{display:block}details>p{display:block}.reference-address{color:#333}}</style><style id="design-favorites-style">.report-rating{display:inline-block;max-width:100%;min-height:44px;padding:10px 14px;margin:10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}.report-rating option{background:#fff;color:#181818}.report-rating:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.report-rating-label{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;font-size:14px}.favorites-page select,.rating-filters button{box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid #181818;background:transparent;color:inherit;font:inherit}.favorites-page select{display:block;margin:10px 0}.rating-filters{display:flex;flex-wrap:wrap;gap:10px;min-width:0;border:0;padding:0;margin:24px 0}.rating-filters legend{padding:0;margin-bottom:10px}.rating-filters button{cursor:pointer}.rating-filters button[aria-pressed=true]{background:#181818;color:#f2f0e8;border-color:#181818;box-shadow:inset 0 -3px #ee3924}.favorites-page button:focus-visible,.favorites-page select:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.favorites-nav{display:flex;flex-wrap:wrap;gap:20px;margin:18px 0}.favorite-toggle{margin:16px 0;border:1px solid currentColor;padding:10px 15px;background:transparent;color:inherit;font:inherit;cursor:pointer}.favorite-toggle[aria-pressed=true]{background:#ee3924;color:white;border-color:#ee3924}.favorite-toggle:focus-visible,.favorites-page a:focus-visible,.favorites-page input:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.favorites-status{font-size:14px;overflow-wrap:anywhere}.favorites-page{margin:0;background:#f2f0e8;color:#181818;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}.favorites-page main{max-width:950px;margin:auto;padding:36px}.favorites-page h1{font-size:clamp(36px,7vw,64px);line-height:1.1}.favorites-page a{color:inherit;overflow-wrap:anywhere}.favorites-page input{box-sizing:border-box;max-width:100%;width:100%;padding:14px;background:transparent;border:1px solid #181818;font:inherit}.saved-card{background:white;padding:28px;margin:20px 0;border-top:3px solid #ee3924;overflow-wrap:anywhere}.saved-card h2{margin-top:0}.saved-links{display:flex;gap:20px;flex-wrap:wrap}.favorites-note{border-top:1px solid #181818;padding-top:20px}.favorites-page [hidden]{display:none!important}@media(max-width:640px){.favorites-page main{padding:22px}.saved-card{padding:22px}}@media print{.favorite-toggle,.favorites-nav,.favorites-page input{display:none}}
+#favorites-auth{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0;max-width:100%}#favorites-auth p,#favorites-auth form{flex-basis:100%;margin:0}#favorites-auth form,#favorites-auth label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#favorites-auth input,#favorites-auth button{box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 14px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor}#favorites-auth input{width: min(100%, 320px)}#favorites-auth [hidden]{display:none!important}#favorites-auth :focus-visible{outline:3px solid #ee3924;outline-offset:4px}</style></head><body data-mode="dossier"><main class="shell"><nav><a href="https://gyungsublee.github.io/design-ui-daily-reports/">← 보고서 목록</a><span>리서치 도시에 · Swiss Color</span></nav><nav class="favorites-nav" aria-label="저장 목록"><a href="https://gyungsublee.github.io/design-ui-daily-reports/favorites.html">♥ 즐겨찾기 모아보기</a></nav><p id="favorites-status" class="favorites-status" role="status" aria-live="polite"></p><header><div><div class="eyebrow">FIELD NOTES / 2026.11.29</div><h1>웹사이트 디자인<br>오늘의 UI 관찰</h1></div><p class="lede">각 사례를 분석 문서 한 장처럼 구성.<br>신규 큐레이션을 바탕으로 살펴보는 디자인 참고 사례입니다. 사이트 출시일이나 우수성 순위가 아닙니다.</p><p class="meta">기준 시각(KST): 2026-11-29T09:00:00+09:00<br>수집 구간 시작: 2026-11-28T00:00:00+09:00</p></header><section class="stats"><div><strong>10</strong>선정 사례 · 0개 부족</div><div><strong>2</strong>최종 출처</div><div><strong>미검증</strong>실제 화면·상호작용</div></section><p class="split-summary">수상작 2개 · 일반 사례 8개 · 합계 10개</p><section id="previous-day-awards" class="awards-section"><div class="eyebrow">PREVIOUS DAY / AWARD WINNERS</div><h2>전날 수상작</h2><p class="awards-intro">2026-11-28 수상일 기준 · Awwwards SOTD / CSS Design Awards WOTD<br>서로 다른 어워드의 수상작이며 통합 순위가 아닙니다.</p><div class="award-grid"><article class="card award-card" data-item-id="1" data-date="2026-11-28"><div class="award-badge">Awwwards · SOTD</div><p class="award-date">수상일 2026-11-28</p><div class="ordinal">CASE 01 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 수상일 (출처 표시)</div><h2>Where Opportunity Takes Root</h2><p class="angle">조사 결과를 단계적으로 펼치는 데이터 스토리</p><p class="summary">Awwwards는 Gladeye가 Gallup의 기회에 관한 조사를 통찰을 하나씩 드러내는 경험으로 바꿨다고 소개한다. Elements에는 로딩 전환·페이지 스크롤·인포그래픽·스크롤 전환이 기록되어 있다.[1]</p><div class="insight"><span class="label">실무 적용</span><p>각 장면에 조사 대상·질문·분모·연도를 함께 배치하고 전체 표와 원문으로 바로 이동하는 링크를 제공한다. 모션 축소·키보드 탐색과 정적 요약을 병행해 연출 없이도 결론과 한계를 읽게 한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 복잡한 사회조사를 한 화면에 압축하기보다 논점과 근거를 순서대로 읽게 하는 편집 전략이다. 다만 스크롤 서사가 조사 방법론이나 통계적 타당성을 대신할 수 없고 이해도 개선은 별도 검증이 필요하다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.672749+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/where-opportunity-takes-root" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://opportunity.waltonfamilyfoundation.org/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card award-card" data-item-id="2" data-date="2026-11-28"><div class="award-badge">CSS Design Awards · WOTD</div><p class="award-date">수상일 2026-11-28</p><div class="ordinal">CASE 02 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 수상일 (출처 표시)</div><h2>Snowflake</h2><p class="angle">한 번의 방문을 고유한 결정 생성 경험으로</p><p class="summary">CSSDA는 도착 순간 눈 결정이 가지를 뻗으며 자라고 회전·정지·파괴한 뒤 고유한 만남을 공유하는 경험이라고 설명한다. animated·liquid·WebGL 태그 및 PRISM 제작 표기를 확인했다.[2]</p><div class="insight"><span class="label">실무 적용</span><p>회전·정지·다시 만들기·이미지 저장을 텍스트 버튼으로 명시한다. WebGL 미지원 환경에는 정적 샘플을 제공하고 결과물 공유 전 공개되는 정보와 재생 가능 기간을 안내한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 사용자의 짧은 조작이 고유한 결과물과 공유 동기로 이어지는 실험형 마이크로사이트다. 생성 규칙의 실제 유일성, 과학적 결정 재현과 공유 성공률을 검증한 것은 아니다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:17.116761+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.cssdesignawards.com/sites/snowflake/50211/" target="_blank" rel="noopener">CSS Design Awards 원문 ↗</a><a class="visit-link" href="https://crystallize.prism-on.tokyo/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://crystallize.prism-on.tokyo/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article></div><div class="award-status"><p>Awwwards: Site of the Day - Nov 28, 2026 상세 표기와 목록 Nov28 일치; 실제 사이트 링크 확인.</p><p>CSS Design Awards: WEBSITE OF THE DAY 2026 NOV 28 상세 표기와 목록 Nov28 일치; 실제 사이트 링크 확인.</p></div></section><section id="regular-cases"><div class="section-title"><span class="eyebrow">CURATED REFERENCES</span><h2>일반 큐레이션 사례</h2><p>수상작과 구분해 읽는 후보·신규 등록 사례 8개</p></div><div class="toolbar"><button class="active" data-filter="all">전체</button><button data-filter="2026-11-28">2026-11-28 큐레이션</button><span id="count" aria-live="polite"></span></div><div class="cards"><article class="card regular-card" data-item-id="3" data-date="2026-11-28"><div class="ordinal">CASE 03 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>FinalFinal</h2><p class="angle">음악 협업의 흩어진 피드백을 제품 이야기로</p><p class="summary">제출 설명은 음악 제작자를 위한 실시간 협업 플랫폼으로 폴더·수정 메모·피드백 단절 문제를 제시한다. Elements에는 비디오 히어로·모바일 UI·기능 모션·스택형 레이아웃·제품 기능이 기록되어 있다.[3]</p><div class="insight"><span class="label">실무 적용</span><p>업로드→버전 비교→타임코드 의견→승인이라는 흐름을 한 개의 실제 예제로 설명한다. 보안 주장에는 권한·보관·내보내기 조건을 연결하고 기능 영상에는 자막·정지 화면과 베타 상태를 표시한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 추상적인 협업 약속을 제작자의 작업 단위로 설명할 수 있는 사례다. 원문의 보안·실시간 표현은 제출자의 주장이고 동시 편집 품질이나 데이터 보호를 시험한 결과가 아니다. Visit Site는 beta Vercel 호스팅 주소다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.551050+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/finalfinal" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://finalfinal-beta.vercel.app/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://finalfinal-beta.vercel.app/ 출처가 연결한 beta Vercel 호스팅 주소. 정식 상용 서비스 공개 여부 미확인.</small></footer></article><article class="card regular-card" data-item-id="4" data-date="2026-11-28"><div class="ordinal">CASE 04 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>The Unread</h2><p class="angle">받은편지함 정리를 슈터의 행동 규칙으로</p><p class="summary">원문은 받은편지함을 좀비 아포칼립스로 바꾸는 모바일 슈터이며 좀비를 처치하면 Gmail의 읽지 않은 이메일이 삭제된다고 설명한다. Three.js·Sound-Audio·Gestures / Interaction 태그가 제시되어 있다.[4]</p><div class="insight"><span class="label">실무 적용</span><p>로그인 없는 시뮬레이션을 먼저 제공하고 실제 연동 전 권한·삭제 대상·휴지통 보존·복구 가능성을 명확히 설명한다. 일괄 처리 전 미리보기와 확인을 두고 게임 조작만으로 되돌릴 수 없는 삭제가 발생하지 않게 한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 반복적인 정리 작업에 즉각적인 게임 피드백을 연결한 아이디어다. 이메일 삭제는 실제 데이터에 영향을 줄 수 있으므로 재미보다 동의·범위·복구가 우선이다. Gmail 연동·삭제·권한 안전성은 직접 확인하지 않았다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.704135+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/the-unread" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://www.the-unread.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://www.the-unread.com/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="5" data-date="2026-11-28"><div class="ordinal">CASE 05 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>Céragrès</h2><p class="angle">영감 탐색에서 제품 검토로 넘어가는 구조</p><p class="summary">Awwwards 설명은 디자인·정밀함·탐색으로 영감을 실제 프로젝트에 연결하는 고급 사이트라고 소개한다. Elements에 메뉴·UI 컴포넌트·갤러리·제품·모달이 있고 GSAP·Nuxt.js·Tailwind가 기술 태그로 표시되어 있다.[5]</p><div class="insight"><span class="label">실무 적용</span><p>시공 이미지에서 제품 코드·규격·표면·적용 공간으로 이동하게 하고 비교·견본 요청을 지원한다. 모달에는 닫기·초점 복귀·고유 링크를 제공하며 현장 사진의 색상은 실물 견본과 다를 수 있음을 표시한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 건축·자재 카탈로그에서 감성 이미지와 구체적 제품 검토를 연결하는 탐색 구조로 참고할 수 있다. 원문의 seamless 표현을 실제 사용성 평가로 받아들이거나 갤러리만으로 사양 정보의 충실함을 추정해서는 안 된다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.655487+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/ceragres" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://www.ceragres.ca/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://www.ceragres.ca/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="6" data-date="2026-11-28"><div class="ordinal">CASE 06 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>Sweet Justice</h2><p class="angle">게임 오디오의 작업 이력을 선반과 목록으로</p><p class="summary">제출 설명은 게임·시네마틱 작업을 하는 Sweet Justice Sound Group의 새 사이트라고 소개한다. Elements에는 The Games Shelf·Work List·Stickers·브랜드 전환·Velocity Scroll이 기록되어 있다.[6]</p><div class="insight"><span class="label">실무 적용</span><p>작품마다 담당 역할·발매 연도·크레딧·재생 가능한 샘플을 제공한다. 선반형 보기 외에 검색 가능한 텍스트 목록을 두고 오디오 자동재생을 피하며 동영상 자막과 모션 축소 옵션을 지원한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 고객이 아는 작품을 포트폴리오의 진입점으로 삼고 개성 있는 표현과 작업 목록을 병행하는 전략이다. 대형 프로젝트 참여 범위와 소리의 품질은 출처 소개만으로 확인할 수 없고 속도 기반 스크롤의 읽기 부담도 별도 시험이 필요하다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.561366+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/sweet-justice" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://sweetjusticesound.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://sweetjusticesound.com/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="7" data-date="2026-11-28"><div class="ordinal">CASE 07 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>Farmer Gracy</h2><p class="angle">식물 선택의 복잡성을 필터와 관리 정보로</p><p class="summary">원문은 복잡한 식물 상품군을 안내하는 쇼핑 경험과 계절 색상·아이콘·약방에서 영감을 받은 라벨을 소개한다. Elements에는 제품 목록·필터·Quick view·식물 관리 가이드·검색 모달·상세 페이지가 기록되어 있다.[7]</p><div class="insight"><span class="label">실무 적용</span><p>일조량·토양·성장 크기·개화 시기·배송 가능 지역을 일관된 속성으로 제공한다. Quick view에서 관리 가이드와 전체 상세로 이동하게 하고 아이콘에는 텍스트를 붙여 색상만으로 조건을 구분하지 않는다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 장식적 브랜드 표현보다 사용자가 자기 재배 조건에 맞는 선택을 하도록 정보 구조를 설계하는 점이 중요하다. 계절 팔레트와 촉각적 인상은 제출자의 묘사이며 필터 정확성·재배 성공·구매 전환은 검증하지 않았다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:39.597397+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/farmer-gracy" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://www.farmergracy.co.uk" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://www.farmergracy.co.uk 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="8" data-date="2026-11-28"><div class="ordinal">CASE 08 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>Simetra Bio</h2><p class="angle">동물에서 출발하는 신약 탐색의 설명 장치</p><p class="summary">제출 설명은 동물에서 영감을 얻는 신약 탐색을 굵은 타이포그래피·입자로 구성한 야생동물·과학적 스토리텔링으로 소개한다. Elements의 Intro Animation과 3D·Interaction Design 태그를 확인했다.[8]</p><div class="insight"><span class="label">실무 적용</span><p>동물의 특성→연구 가설→검증 방법→현재 단계로 서사를 나누고 논문·연구자·공개 결과를 연결한다. 탐색 단계와 승인된 치료를 명확히 구분하고 정적 도식과 전문 독자를 위한 상세 설명을 병행한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 낯선 생명과학 접근을 익숙한 동물 이미지로 설명하는 시도다. 시각적 비유는 과학적 작동 원리나 약물 효능의 증거가 아니며 연구 단계·임상 진척·입자 표현의 실제 품질을 확인하지 않았다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:44.274841+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/simetra-bio" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://Simetra.bio" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://Simetra.bio 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="9" data-date="2026-11-28"><div class="ordinal">CASE 09 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>ARG Software</h2><p class="angle">기술 역량을 감사 렌즈와 아키텍처로 설명</p><p class="summary">원문은 핀테크·SaaS용 프로덕션 시스템을 구축하는 회사로 소개하며 X-ray 감사 렌즈·아키텍처 패턴 라이브러리·AI 가이드 Gaspar를 명시한다. Elements에 X-Ray Lens Hover Reveal·서비스 3D 구·반응형 히어로 영상이 기록되어 있다.[9]</p><div class="insight"><span class="label">실무 적용</span><p>렌즈 효과 아래의 정보를 호버 없이도 읽을 수 있게 하고 패턴별 적용 조건·제약·실제 사례를 제공한다. AI 가이드에는 출처·연락 담당자·민감정보 입력 금지 안내를 두며 서비스 약속은 계약 가능한 범위로 구체화한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 보이지 않는 엔지니어링 역량을 구조를 드러내는 은유로 설명하는 전략이다. 실제 코드 감사 능력·패턴 라이브러리의 완성도·AI 답변 정확성이나 운영 시스템 성능을 검증한 것은 아니다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:48.028938+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/arg-software" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://arg.software" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://arg.software 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article><article class="card regular-card" data-item-id="10" data-date="2026-11-28"><div class="ordinal">CASE 10 / 사례 번호 · 순위 아님</div><div class="meta">2026-11-28 · 후보 등록일 (제작·출시일 아님; 시각·시간대 불명)</div><h2>Photon</h2><p class="angle">여러 메시징 채널을 하나의 개발자 접점으로</p><p class="summary">제출 설명은 AI 에이전트를 위한 메시징 인프라로 iMessage·WhatsApp·SMS·Telegram을 하나의 개발자 인터페이스로 묶는다고 소개한다. Elements에는 Native iMessage와 Mini App이 표시되어 있다.[10]</p><div class="insight"><span class="label">실무 적용</span><p>채널별 지원 기능·인증 방식·수신 동의·전송 한도·오류 모델을 비교표로 공개한다. UI 예시와 실행 가능한 최소 코드·웹훅 흐름을 연결하고 데모 데이터와 실제 메시지 전송을 명확히 구분한다.</p></div><div class="tags"></div><details><summary>해석 및 검증 범위 보기</summary><p>해석: 인프라 제품의 추상적 통합 가치를 사용자가 아는 메시지 화면으로 설명할 수 있는 사례다. 네이티브 지원·전달 안정성·플랫폼 정책 준수는 제출 설명만으로 확정할 수 없고 실제 API를 호출하지 않았다.</p><p class="meta">미검증: 출처 텍스트·Elements 명칭·외부 링크만 확인. 실제 사이트 화면·상호작용·접근성·성능·계정 연동은 시험하지 않았다.<br>수집 시각: 2026-11-29T16:23:48.165453+09:00<br>제작·출시일: 불명</p></details><footer><div class="reference-links"><a href="https://www.awwwards.com/sites/photon" target="_blank" rel="noopener">Awwwards 원문 ↗</a><a class="visit-link" href="https://photon.codes/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a></div><small class="reference-address">https://photon.codes/ 제출 출처의 Visit Site 링크 확인. 실제 운영 주체·서비스 효능은 별도 검증하지 않음.</small></footer></article></div></section><div class="page-controls"><button id="prev">이전</button><span id="position"></span><button id="next">다음</button></div><aside><strong>선정 기준과 수집 한계</strong><p>11월 29일분 수동 복구본. 오전 09:00:59 원자료를 보존·재사용하고 오후에 상세 날짜와 실제 사이트 링크를 추가 확인했다. 전일 수상 2건과 11월 28일 등록된 미소개 후보 8건을 합계 10개로 편성했다. 날짜 단위 큐레이션이며 정각 스냅샷·출시일·순위가 아니다.</p><ul><li>09:00은 명목상의 보고서 기준이다. 오전 원자료 수집은 09:00:59이며 상세 확인·완성은 오후 실제 collected_at에 수행했다. 09:00 정각 관측 보고서로 간주하지 않는다.</li><li>수집 구간 시작은 후보 날짜 우선 선정을 위한 달력 기준이며 직전 성공 수집 시각을 뜻하지 않는다. 후보 등록 시각·시간대·제작일·출시일은 불명으로 엄밀한 시간 창 포함을 보장하지 않는다.</li><li>Awwwards 오전 목록 HTTP 200과 오후 상세 HTTP 200을 대조했다. CSSDA 오전 홈 503·WOTD 목록 403은 그대로 보존하고 오후 공개 브라우저 목록·상세에서 2026 NOV 28 WOTD를 확인했다.</li><li>Godly 오전 공개 목록은 확인했으나 11월 28일 등록 날짜를 확인하지 못해 선정하지 않았다. Siteinspire는 429 보안 체크포인트로 수집 실패; 권한·보안 우회 없이 제외했다.</li><li>총 10건의 실제 사이트 URL은 어워드/후보 출처 외부 링크 기준이다. 실제 레퍼런스 화면·상호작용·성능·효능·보안은 검증하지 않았다. 출처 설명과 분석자의 해석·실무 제안을 구분했다.</li><li>이전 날짜 보고서의 원문·실제 사이트 URL을 비교해 일반 사례 중복을 제외했다. 일반 사례 8건 모두 Nominee - Nov 28, 2026 표시를 확인했다.</li></ul><strong>출처별 수집 상태</strong><ul><li>Awwwards · success — 오전 후보·SOTD 목록과 오후 상세 9건에서 날짜·Visit Site 확인.</li><li>CSS Design Awards · success — 오전 HTTP 503/403 실패 후 오후 공개 브라우저 목록·상세로 WOTD 확인.</li><li>Godly · success — 오전 HTTP 200. 전일 등록일 불명으로 선정 제외.</li><li>Siteinspire · failed — 오전 HTTP 429 보안 체크포인트. 선정 제외.</li></ul><p>실제 레퍼런스 주소는 출처의 Visit Site 링크를 기준으로 확인했습니다. 브랜드 공식 사이트가 아닌 사례·제작사 호스팅 주소일 수 있습니다.</p></aside></main><script>const cards=[...document.querySelectorAll('.regular-card')];let current=0;const slide=document.body.dataset.mode==='presentation';function render(){let filter=document.querySelector('.toolbar .active').dataset.filter;let visible=cards.filter(c=>filter==='all'||c.dataset.date===filter);if(current>=visible.length)current=0;cards.forEach(c=>c.classList.add('hidden'));visible.forEach((c,i)=>c.classList.toggle('hidden',slide&&i!==current));document.querySelector('#count').textContent=visible.length+'개 사례';document.querySelector('#position').textContent=(current+1)+' / '+visible.length}document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=0;render()});document.querySelector('#prev').onclick=()=>{current=Math.max(0,current-1);render()};document.querySelector('#next').onclick=()=>{current++;render()};render();</script><script id="design-favorites-config" type="application/json">{"report_url": "https://gyungsublee.github.io/design-ui-daily-reports/reports/2026-11-29.html", "report_date": "2026-11-29", "auth_redirect": "https://gyungsublee.github.io/design-ui-daily-reports/favorites.html", "supabase": {"url": "https://vhyuknllkthzwlmsmheo.supabase.co", "publishable_key": "sb_publishable_3OPQHVrwaM4i2jG9XQcZkw_fDYui_rp"}}</script><script id="design-favorites-script">(() => {
+'use strict';
+const KEY = 'design-field-notes:favorites:v1';
+const VERSION = 1;
+const config = JSON.parse(document.getElementById('design-favorites-config').textContent);
+const list = document.getElementById('favorites-list');
+const search = document.getElementById('favorites-search');
+const filters = Array.from(document.querySelectorAll('[data-rating-filter]'));
+const sort = document.getElementById('favorites-sort');
+let ratingFilter = 'all';
+const status = document.getElementById('favorites-status');
+let items = [], readable = true;
+const bindings = [];
+function url(value) {
+  try { const u = new URL(value); if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password) return null; u.hash = ''; return u.href; } catch (_) { return null; }
+}
+function clean(value) {
+  if (!value || typeof value !== 'object') return null;
+  const website_url = url(value.website_url), source_url = url(value.source_url), report_url = url(value.report_url);
+  if (!website_url || !source_url || !report_url) return null;
+  return {website_url, source_url, report_url, title:String(value.title || website_url), source:String(value.source || '출처'), date:String(value.date || ''), report_date:String(value.report_date || ''), rating:Number.isInteger(value.rating) && value.rating >= 1 && value.rating <= 3 ? value.rating : null};
+}
+function read() {
+  if (cloudMode) return readable && !busy;
+  try {
+    const raw = localStorage.getItem(KEY);
+    const saved = raw === null ? {version:VERSION, items:[]} : JSON.parse(raw);
+    if (!saved || saved.version !== VERSION || !Array.isArray(saved.items)) throw new Error('Unsupported favorites data');
+    const unique = new Map();
+    for (const value of saved.items) { const item = clean(value); if (!item) throw new Error('Invalid favorite'); unique.set(item.website_url,item); }
+    items = Array.from(unique.values()); readable = true; return true;
+  } catch (_) { readable = false; status.textContent = '저장 목록을 읽을 수 없습니다. 브라우저 저장소 설정 또는 저장 데이터를 확인하세요. 저장 내용은 변경하지 않았습니다.'; return false; }
+}
+function write(next) {
+  if (cloudMode) { cloudWrite(next); return false; }
+  try { localStorage.setItem(KEY, JSON.stringify({version:VERSION, items:next})); items = next; return true; }
+  catch (_) { status.textContent = '저장하지 못했습니다. 브라우저 저장소 차단 또는 용량을 확인하세요. 변경 사항은 저장되지 않았습니다.'; return false; }
+}
+function node(tag, text, parent) { const el = document.createElement(tag); el.textContent = text; if (parent) parent.append(el); return el; }
+function remove(website) {
+  const focused = list && list.contains(document.activeElement);
+  if (!read()) { render(); if (focused) search.focus(); return; }
+  if (write(items.filter(x => x.website_url !== website))) { status.textContent = '즐겨찾기에서 삭제했습니다.'; render(); if (focused) search.focus(); }
+}
+function render() {
+  for (const {button,item,rating} of bindings) {
+    const savedItem = items.find(x => x.website_url === item.website_url);
+    const saved = Boolean(savedItem);
+    rating.disabled = !readable;
+    rating.value = savedItem && savedItem.rating !== null ? String(savedItem.rating) : '';
+    button.disabled = !readable;
+    button.setAttribute('aria-pressed',String(saved));
+    button.textContent = saved ? '♥ 저장됨 · 해제' : '♡ 즐겨찾기 저장';
+    button.setAttribute('aria-label',item.title + (saved ? ' 즐겨찾기 해제' : ' 즐겨찾기 저장'));
+  }
+  if (!list) return;
+  list.replaceChildren();
+  if (!readable) { document.getElementById('favorites-count').textContent = '저장 목록 확인 불가'; return; }
+  const query = search.value.toLocaleLowerCase().trim();
+  for (const button of filters) button.setAttribute('aria-pressed',String(button.dataset.ratingFilter === ratingFilter));
+  const visible = items.filter(x => (ratingFilter === 'all' || (ratingFilter === 'unrated' ? x.rating === null : x.rating === Number(ratingFilter))) && [x.title,x.website_url,x.source,x.date,x.report_date].join(' ').toLocaleLowerCase().includes(query));
+  if (sort && sort.value === 'review') visible.sort((a,b) => (b.rating === null ? 4 : b.rating) - (a.rating === null ? 4 : a.rating));
+  if (sort && sort.value === 'rating') visible.sort((a,b) => (b.rating || 0) - (a.rating || 0));
+  document.getElementById('favorites-count').textContent = `저장 ${items.length}개 · 표시 ${visible.length}개`;
+  if (!visible.length) { node('p',items.length ? '검색 결과가 없습니다.' : '저장한 사이트가 없습니다. 보고서에서 즐겨찾기 버튼을 눌러 보세요.',list); return; }
+  for (const item of visible) {
+    const card = document.createElement('article'); card.className = 'saved-card'; list.append(card);
+    node('h2',item.title,card); node('p',`${item.source} · 출처 날짜 ${item.date || '불명'} · 보고서 ${item.report_date || '불명'}`,card);
+    const links = document.createElement('div'); links.className = 'saved-links'; card.append(links);
+    for (const [label,href] of [['실제 사이트 ↗',item.website_url],['출처 원문 ↗',item.source_url],['저장한 보고서 ↗',item.report_url]]) {
+      const a = node('a',label,links); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    }
+    node('p',item.website_url,card);
+    const rating = document.createElement('select'); rating.className = 'favorite-rating'; rating.dataset.website = item.website_url; rating.setAttribute('aria-label',item.title+' 점수');
+    for (const [value,label] of [['','미평가 · 점수 지우기'],['1','1점'],['2','2점'],['3','3점']]) { const option = node('option',label,rating); option.value = value; }
+    rating.value = item.rating === null ? '' : String(item.rating); rating.disabled = !readable || busy; card.append(rating);
+    rating.addEventListener('change',() => {
+      const focused = document.activeElement === rating;
+      const value = rating.value === '' ? null : Number(rating.value);
+      if (read() && write(items.map(x => x.website_url === item.website_url ? {...x,rating:value} : x))) status.textContent = value === null ? '점수를 지웠습니다. 미평가로 저장했습니다.' : `${value}점으로 저장했습니다.`;
+      render();
+      if (focused) {
+        const replacement = Array.from(list.querySelectorAll('.favorite-rating')).find(x => x.dataset.website === item.website_url);
+        if (replacement) replacement.focus(); else (filters.find(x => x.dataset.ratingFilter === ratingFilter) || search).focus();
+      }
+    });
+    const button = node('button','즐겨찾기 삭제',card); button.type = 'button'; button.className = 'favorite-toggle'; button.setAttribute('aria-label',item.title+' 즐겨찾기 삭제'); button.addEventListener('click',() => remove(item.website_url));
+  }
+}
+
+const SESSION_KEY = 'design-field-notes:supabase-session:v1';
+const publicCloud = config.supabase || {};
+let cloudMode = false, session = null, user = null, generation = 0, busy = false, refreshing = null;
+let authPanel, loginForm, emailInput, logoutButton, importButton, refreshButton, accountLabel;
+function current(epoch) { if (epoch !== generation) throw new Error('Account changed'); }
+function cloudError(error, epoch) {
+  if (epoch !== generation) return;
+  readable = false; items = []; busy = false;
+  status.textContent = '클라우드 작업 실패 · 변경 결과를 확인하지 못했습니다. 새로고침으로 확인하세요. 브라우저 목록으로 대체하지 않습니다.';
+  render(); authUI();
+}
+function authUI() {
+  if (!authPanel) return;
+  loginForm.hidden = cloudMode; logoutButton.hidden = !cloudMode;
+  refreshButton.hidden = !cloudMode; importButton.hidden = !user;
+  refreshButton.disabled = busy; importButton.disabled = busy || !readable;
+  accountLabel.textContent = user ? `로그인: ${user.email || user.id} · 클라우드 저장` : cloudMode ? '로그인 확인 필요 · 로그아웃 후 다시 로그인할 수 있습니다.' : '게스트 · 이 브라우저에만 저장';
+}
+async function request(path, options = {}, token = null) {
+  const response = await fetch(publicCloud.url.replace(/\/$/,'')+path, {
+    ...options, headers:{apikey:publicCloud.publishable_key, 'Content-Type':'application/json',
+      ...(token ? {Authorization:'Bearer '+token} : {}), ...(options.headers || {})}, cache:'no-store', referrerPolicy:'no-referrer'
+  });
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  const body = await response.text();
+  return body === '' ? null : JSON.parse(body);
+}
+function persistSession(data, epoch) {
+  current(epoch);
+  if (!data || !data.access_token || !data.refresh_token) throw new Error('Invalid session');
+  session = {access_token:data.access_token,refresh_token:data.refresh_token,
+    expires_at:Number(data.expires_at) || Date.now()/1000 + (Number(data.expires_in) || 3600)};
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+}
+async function access(epoch) {
+  current(epoch);
+  if (!session) throw new Error('Session missing');
+  if (session.expires_at < Date.now()/1000+60) {
+    if (!refreshing) refreshing = request('/auth/v1/token?grant_type=refresh_token', {method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})})
+      .then(data=>persistSession(data,epoch)).finally(()=>{refreshing=null;});
+    await refreshing; current(epoch);
+  }
+  return session.access_token;
+}
+async function rest(path, options, epoch) {
+  const token = await access(epoch); current(epoch);
+  const result = await request('/rest/v1/design_favorites'+path, options, token); current(epoch); return result;
+}
+function rowPath(website) {
+  return '?user_id=eq.'+encodeURIComponent(user.id)+'&website_url=eq.'+encodeURIComponent(website)+'&select=*';
+}
+async function readRemote(epoch) {
+  const all = [];
+  for (let offset=0;;offset+=1000) {
+    const rows = await rest('?user_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=website_url.asc&limit=1000&offset='+offset, {}, epoch);
+    if (!Array.isArray(rows)) throw new Error('Invalid rows');
+    for (const row of rows) { const value = clean(row); if (!value) throw new Error('Invalid favorite'); all.push(value); }
+    if (rows.length < 1000) break;
+  }
+  current(epoch); items = all; readable = true;
+}
+async function refreshCloud() {
+  if (!cloudMode || busy || !user) return;
+  const epoch=generation; busy=true; readable=false; status.textContent='클라우드 목록 확인 중…'; render(); authUI();
+  try { await readRemote(epoch); current(epoch); busy=false; status.textContent='클라우드 목록을 확인했습니다.'; render(); authUI(); }
+  catch(error) { cloudError(error,epoch); }
+}
+async function verifyRow(item, epoch, absentOnly=false) {
+  const rows = await rest(rowPath(item.website_url), {}, epoch);
+  if (!Array.isArray(rows) || rows.length !== 1) throw new Error('Readback failed');
+  const value = clean(rows[0]);
+  if (!value || (!absentOnly && Object.keys(item).some(key=>item[key] !== value[key]))) throw new Error('Readback mismatch');
+}
+async function upsert(item, epoch, absentOnly=false) {
+  await rest('?on_conflict=user_id,website_url', {method:'POST',headers:{Prefer:(absentOnly?'resolution=ignore-duplicates':'resolution=merge-duplicates')+',return=minimal'},body:JSON.stringify({...item,user_id:user.id})}, epoch);
+  await verifyRow(item,epoch,absentOnly);
+}
+async function cloudWrite(next) {
+  if (busy || !user || !readable) return;
+  const epoch=generation;
+  const removed=items.filter(x=>!next.some(y=>y.website_url===x.website_url));
+  const changed=next.filter(x=>JSON.stringify(x)!==JSON.stringify(items.find(y=>y.website_url===x.website_url)));
+  busy=true; readable=false; status.textContent='클라우드 저장 중 · 아직 확인되지 않았습니다…'; render(); authUI();
+  try {
+    for (const item of removed) {
+      await rest(rowPath(item.website_url),{method:'DELETE',headers:{Prefer:'return=minimal'}},epoch);
+      const rows=await rest(rowPath(item.website_url),{},epoch);
+      if (!Array.isArray(rows) || rows.length) throw new Error('Delete readback failed');
+    }
+    for (const item of changed) await upsert(item,epoch);
+    await readRemote(epoch); current(epoch); busy=false; status.textContent='클라우드 변경 내용을 다시 읽어 확인했습니다.'; render(); authUI();
+  } catch(error) { cloudError(error,epoch); }
+}
+async function importGuests() {
+  if (busy || !user || !readable) return;
+  const epoch=generation; busy=true; readable=false; status.textContent='브라우저 목록 가져오는 중 · 클라우드 점수는 유지합니다…'; render(); authUI();
+  try {
+    const raw=localStorage.getItem(KEY), saved=raw===null?{version:VERSION,items:[]}:JSON.parse(raw);
+    if (!saved || saved.version!==VERSION || !Array.isArray(saved.items)) throw new Error('Invalid local favorites');
+    const guests=saved.items.map(clean); if (guests.some(x=>!x)) throw new Error('Invalid local favorite');
+    await readRemote(epoch); readable=false;
+    for (const item of guests) if (!items.some(x=>x.website_url===item.website_url)) await upsert(item,epoch,true);
+    await readRemote(epoch); current(epoch); busy=false; status.textContent='가져오기를 확인했습니다. 기존 클라우드 점수와 브라우저 원본은 유지했습니다.'; render(); authUI();
+  } catch(error) { cloudError(error,epoch); }
+}
+async function logout() {
+  const old=session; const epoch=++generation; session=null; user=null; refreshing=null; busy=false; cloudMode=false;
+  try { localStorage.removeItem(SESSION_KEY); } catch (_) { cloudMode=true; readable=false; items=[]; status.textContent='로그아웃 실패 · 브라우저 세션을 지울 수 없습니다.'; render(); authUI(); return; }
+  status.textContent='로그아웃했습니다. 브라우저 전용 목록을 표시합니다.'; read(); render(); authUI();
+  if (old) try { await request('/auth/v1/logout',{method:'POST'},old.access_token); }
+  catch (_) { if (epoch===generation) status.textContent='이 브라우저에서 로그아웃했습니다. 서버 세션 종료는 확인하지 못했습니다.'; }
+}
+async function initializeCloud() {
+  // Capture and scrub tokens before any network request, including invalid callbacks.
+  const hash=new URLSearchParams(location.hash.slice(1));
+  const callback=hash.has('access_token') || hash.has('refresh_token') || hash.has('error') || hash.has('error_description');
+  let incoming=null, callbackError=false;
+  if (callback) {
+    incoming={access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token'),expires_in:hash.get('expires_in')};
+    callbackError=hash.has('error') || !incoming.access_token || !incoming.refresh_token;
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+  if (!publicCloud.url || !publicCloud.publishable_key) { read(); render(); return; }
+  authPanel=node('section',''); authPanel.id='favorites-auth'; authPanel.setAttribute('aria-label','계정 및 클라우드 저장');
+  status.before(authPanel); accountLabel=node('p','',authPanel);
+  loginForm=node('form','',authPanel); loginForm.id='favorites-login';
+  const label=node('label','이메일 매직 링크 로그인 ',loginForm); emailInput=node('input','',label); emailInput.id='favorites-email'; emailInput.type='email'; emailInput.required=true; emailInput.autocomplete='email';
+  const submit=node('button','로그인 링크 받기',loginForm); submit.type='submit';
+  logoutButton=node('button','로그아웃',authPanel); logoutButton.id='favorites-logout'; logoutButton.type='button'; logoutButton.addEventListener('click',logout);
+  refreshButton=node('button','클라우드 새로고침',authPanel); refreshButton.id='favorites-refresh'; refreshButton.type='button'; refreshButton.addEventListener('click',refreshCloud);
+  importButton=node('button','이 브라우저 목록 가져오기 · 기존 클라우드 점수 유지',authPanel); importButton.id='favorites-import'; importButton.type='button'; importButton.addEventListener('click',importGuests);
+  loginForm.addEventListener('submit',async event=>{
+    event.preventDefault(); if (!emailInput.checkValidity()) {emailInput.reportValidity();return;}
+    const epoch=generation; submit.disabled=true; status.textContent='로그인 링크 요청 중…';
+    try {
+      const redirect=config.auth_redirect || new URL('favorites.html',location.href).href;
+      await request('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:JSON.stringify({email:emailInput.value.trim(),create_user:true})});
+      current(epoch); status.textContent='이메일로 보낸 로그인 링크를 확인하세요. 아직 로그인되지 않았습니다.';
+    } catch (_) { if(epoch===generation)status.textContent='로그인 링크 요청 실패 · 다시 시도하세요.'; }
+    finally {submit.disabled=false;}
+  });
+  window.addEventListener('focus',refreshCloud);
+  window.addEventListener('storage',event=>{
+    if(event.key===SESSION_KEY || (event.key===null && cloudMode)) {
+      ++generation; user=null; session=null; busy=false; refreshing=null; cloudMode=true; readable=false; items=[];
+      status.textContent='다른 탭에서 계정이 변경되었습니다. 이 페이지를 다시 열어 로그인 상태를 확인하세요.'; render(); authUI();
+    }
+  });
+  const initialEpoch=generation;
+  try {
+    let stored=null;
+    try {stored=localStorage.getItem(SESSION_KEY);} catch (_) { if(incoming) throw new Error('Session storage blocked'); }
+    if (callbackError) throw new Error('Invalid callback');
+    if (incoming || stored) {
+      cloudMode=true; readable=false; items=[]; busy=true; render(); authUI();
+      const epoch=generation; persistSession(incoming || JSON.parse(stored),epoch);
+      const token=await access(epoch); const validated=await request('/auth/v1/user',{},token); current(epoch);
+      if (!validated || !validated.id) throw new Error('Invalid user'); user=validated;
+      await readRemote(epoch); current(epoch); busy=false; status.textContent='로그인 및 클라우드 목록을 확인했습니다.'; render(); authUI();
+    } else { read(); render(); authUI(); }
+  } catch(error) {if(initialEpoch===generation){cloudMode=true; cloudError(error,initialEpoch);}}
+}
+
+for (const card of document.querySelectorAll('article.card')) {
+  const visit = card.querySelector('.visit-link');
+  const source = card.querySelector('.reference-links a:not(.visit-link)');
+  const heading = card.querySelector('h2');
+  const item = clean({title:heading ? heading.textContent.trim() : '', website_url:visit && visit.getAttribute('href'), source_url:source && source.getAttribute('href'), source:source ? source.textContent.replace(/\s*원문.*$/,'').trim() : '', date:card.getAttribute('data-date') || '', report_url:config.report_url, report_date:config.report_date});
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'favorite-toggle';
+  if (!item) { button.textContent = '실제 사이트 주소 미확인 · 저장 불가'; button.disabled = true; card.append(button); continue; }
+  const label = node('label','내 점수 · 선택하면 즐겨찾기에 저장 ',card); label.className = 'report-rating-label';
+  const rating = document.createElement('select'); rating.className = 'favorite-rating report-rating'; rating.setAttribute('aria-label',item.title+' 점수'); rating.dataset.website = item.website_url;
+  for (const [value,text] of [['','미평가'],['1','1점'],['2','2점'],['3','3점']]) { const option = node('option',text,rating); option.value = value; }
+  label.append(rating);
+  bindings.push({button,item,rating}); card.append(button);
+  rating.addEventListener('change',() => {
+    const value = rating.value === '' ? null : Number(rating.value);
+    if (!read()) { render(); return; }
+    if (value !== null && ![1,2,3].includes(value)) { render(); return; }
+    const existing = items.find(x => x.website_url === item.website_url);
+    const next = existing ? items.map(x => x.website_url === item.website_url ? {...x,rating:value} : x) : value === null ? items : [...items,{...item,rating:value}];
+    if (write(next)) status.textContent = value === null ? '점수를 지웠습니다. 즐겨찾기는 유지됩니다.' : `${value}점으로 즐겨찾기에 저장했습니다.`;
+    render();
+  });
+  button.addEventListener('click',() => {
+    if (!read()) { render(); return; }
+    const exists = items.some(x => x.website_url === item.website_url);
+    const next = exists ? items.filter(x => x.website_url !== item.website_url) : [...items,item];
+    if (write(next)) { status.textContent = exists ? '즐겨찾기에서 삭제했습니다.' : '이 브라우저에 저장했습니다.'; render(); }
+  });
+}
+if (search) search.addEventListener('input',render);
+for (const button of filters) button.addEventListener('click',() => { ratingFilter = button.dataset.ratingFilter; render(); });
+if (sort) sort.addEventListener('change',render);
+window.addEventListener('storage',event => { if (!cloudMode && (event.key === KEY || event.key === null)) { status.textContent = ''; read(); render(); } });
+initializeCloud();
+})();</script></body></html>

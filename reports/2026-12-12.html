@@ -1,446 +1,125 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="2026-12-12 디자인·UI 큐레이션, 전날 수상작과 실무 적용 포인트">
-  <title>2026-12-12 웹사이트 디자인·UI 보고서</title>
-  <link rel="stylesheet" href="/design-ui-daily-reports/assets/ds/v1.css">
-  <style>
-  .dfn-report .report-header-meta{margin:8px 0 0;color:var(--dfn-muted,#5d5d5d);font-size:12px;line-height:1.6}
-  .dfn-report .report-metrics{display:flex;gap:8px 20px;flex-wrap:wrap;margin:12px 0;padding:10px 0;border-block:1px solid var(--dfn-line,#ededed);font-size:13px;font-weight:500}
-  .dfn-report .report-metrics p{margin:0}
-  .dfn-report .report-section{margin:26px 0}
-  .dfn-report .report-section>h2{margin:2px 0 3px;font-size:15px;font-weight:600;line-height:1.3}
-  .dfn-report .report-detail,.dfn-report .report-method{display:block;padding:12px;border:1px solid var(--dfn-line,#ededed);border-radius:8px;background:#fff}
-  .dfn-report .report-card-foot,.dfn-report .report-meta,.dfn-report .report-method,.dfn-report .award-status,.dfn-report .awards-intro{font-size:12px;line-height:1.6;color:var(--dfn-muted,#5d5d5d)}
-  .dfn-report .report-section-intro,.dfn-report .award-status{margin:0 0 10px}
-  .dfn-report #regular-cases .dfn-toolbar{margin:8px 0 12px;gap:6px;display:flex;align-items:center;flex-wrap:wrap}
-  .dfn-report #regular-cases .dfn-toolbar .dfn-control{cursor:pointer;min-height:44px;padding:0 10px}
-  .dfn-report #regular-cases .dfn-toolbar .dfn-control[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
-  .dfn-report #count{font-size:12px;color:var(--dfn-muted,#5d5d5d);margin-inline-start:auto}
-  .dfn-report .card{min-width:0;align-self:start;color:#222}
-  .dfn-report .report-card-head{padding:8px 0}
-  .dfn-report .dfn-card-title{margin:0;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-  .dfn-report .report-meta{margin:4px 0}
-  .dfn-report .report-angle{font-weight:500;line-height:1.55;margin:4px 0}
-  .dfn-report .report-excerpt{font-size:13px;line-height:1.62;margin:7px 0 0}
-  .dfn-report .report-cover-art{background:linear-gradient(146deg,#142435,#33495e);color:#fff}
-  .dfn-report .report-cover-1{background:linear-gradient(146deg,#34261e,#6c473c)}
-  .dfn-report .report-cover-2{background:linear-gradient(146deg,#262039,#453867)}
-  .dfn-report .report-cover-3{background:linear-gradient(146deg,#142c29,#366058)}
-  .dfn-report .report-cover-art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 31px,#ffffff12 32px 33px);pointer-events:none}
-  .dfn-report .report-cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#222;z-index:2}
-  .dfn-report .report-cover-art img[hidden]{display:none}
-  .dfn-report .report-cover-label{position:absolute;z-index:1;top:38%;left:7%;right:7%;font-size:clamp(21px,3.3vw,50px);font-weight:600;line-height:1.03;letter-spacing:-.045em;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .dfn-report .report-cover-note{position:absolute;z-index:1;bottom:9px;left:7%;font-size:10px;font-weight:500;line-height:1.4}
-  .dfn-report .report-detail{margin:4px 0;scroll-margin-top:12px;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
-  .dfn-report .report-detail>summary{cursor:pointer;font-weight:600;min-height:24px}
-  .dfn-report .report-detail p{margin:7px 0}
-  .dfn-report .report-tags{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
-  .dfn-report .report-tags span{border:1px solid var(--dfn-line,#ededed);border-radius:4px;padding:1px 5px;font-size:11px}
-  .dfn-report .reference-links{display:flex;gap:5px 11px;flex-wrap:wrap;align-items:center}
-  .dfn-report .reference-links a{font-size:12px;line-height:2.5;text-decoration:underline;text-underline-offset:3px}
-  .dfn-report .reference-address{display:block;overflow-wrap:anywhere}
-  .dfn-report .favorites-nav{margin:8px 0 0;font-size:13px;font-weight:500}
-  .dfn-report .favorites-nav a,.dfn-report .report-detail summary{text-underline-offset:3px}
-  .dfn-report .favorites-status{font-size:12px;line-height:1.5;margin:6px 0}
-  .dfn-report .favorites-status:empty{display:none}
-  .dfn-report .card .favorite-toggle,.dfn-report .card .report-rating{border:1px solid var(--dfn-line,#ededed);border-radius:8px;margin:6px 4px 0 0;padding:4px 8px;font-size:12px;font-weight:500;line-height:1.4}
-  .dfn-report .card .favorite-toggle[aria-pressed=true]{background:#fff3d5;color:#452a00;border-color:#ffd880}
-  .dfn-report .card .report-rating-label{font-size:12px;gap:0 4px}
-  .dfn-report .card .favorite-toggle:focus-visible,.dfn-report .card .report-rating:focus-visible{outline:2px solid var(--dfn-focus,#502bd8);outline-offset:2px}
-  .dfn-report .page-controls{display:flex;gap:8px;align-items:center;margin:14px 0}
-  .dfn-report .page-controls .dfn-control{min-height:44px;cursor:pointer}
-  .dfn-report .report-method{margin:25px 0}
-  .dfn-report [hidden]{display:none!important}
-  /* Editorial composition follows the approved B proposal. Shared DS owns cover and motion. */
-  .dfn-editorial .editorial-awards{margin:24px 0 26px;padding:16px 0 19px;border-block:1px solid var(--dfn-line,#ededed)}
-  .dfn-editorial .editorial-awards>h2{margin:4px 0 6px;font-size:clamp(18px,2.2vw,26px);line-height:1.16;letter-spacing:-.025em}
-  .dfn-editorial .editorial-feature{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-  .dfn-editorial .editorial-feature:not([data-feature-count="2"]){grid-template-columns:minmax(0,1fr)}
-  .dfn-editorial .editorial-feature[data-feature-count="1"]{max-width:800px}
-  .dfn-editorial .editorial-feature .dfn-cover{aspect-ratio:16/9}
-  .dfn-editorial .editorial-feature[data-feature-count="2"] .award-card:nth-child(2) .dfn-cover{aspect-ratio:1.65}
-  .dfn-editorial .editorial-feature .award-card{padding-bottom:8px}
-  .dfn-editorial .editorial-feature .award-card .report-card-head{padding:11px 0}
-  .dfn-editorial .editorial-feature .award-card .dfn-card-title{font-size:clamp(19px,2.4vw,32px);line-height:1.12;letter-spacing:-.035em}
-  .dfn-editorial .editorial-feature[data-feature-count="2"] .award-card:nth-child(2) .dfn-card-title{font-size:clamp(18px,1.8vw,24px)}
-  .dfn-editorial .editorial-feature .award-card .report-excerpt{font-size:14px}
-  .dfn-editorial .award-status{margin:12px 0 0}
-  .dfn-editorial .award-status:empty{display:none}
-  .dfn-editorial .award-status p{margin:4px 0 0}
-  .dfn-editorial .editorial-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dfn-editorial .editorial-cases .dfn-cover{aspect-ratio:2;max-height:220px}
-  .dfn-editorial .editorial-cases .report-cover-label{font-size:clamp(20px,2.3vw,40px)}
-  @media(max-width:720px){
-   .dfn-editorial .editorial-feature{grid-template-columns:minmax(0,1fr);gap:16px}
-   .dfn-editorial .editorial-feature[data-feature-count="2"] .award-card:nth-child(2) .dfn-cover{aspect-ratio:16/9}
-   .dfn-editorial .editorial-cases .dfn-cover{max-height:180px}
-  }
-  @media(max-width:480px){.dfn-editorial .editorial-cases{grid-template-columns:minmax(0,1fr)}}
-  @media print{.dfn-report :is(.dfn-toolbar,.dfn-cover,.favorites-nav,.favorite-toggle,.report-rating-label,.page-controls){display:none!important}.dfn-report .dfn-grid{display:block}.dfn-report .card{break-inside:avoid}.dfn-report .report-detail::details-content{display:block;content-visibility:visible}}
-  </style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026.12.12 디자인·UI 리포트</title><link rel="canonical" href="https://gyungsublee.github.io/design-ui-daily-reports/reports/2026-12-12.html">
+<link rel="stylesheet" href="/design-ui-daily-reports/assets/ds/v1.css">
 <style id="design-favorites-style">.report-rating{display:inline-block;max-width:100%;min-height:44px;padding:10px 14px;margin:10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}.report-rating option{background:#fff;color:#181818}.report-rating:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.report-rating-label{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;font-size:14px}.favorites-page select,.rating-filters button{box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid #181818;background:transparent;color:inherit;font:inherit}.favorites-page select{display:block;margin:10px 0}.rating-filters{display:flex;flex-wrap:wrap;gap:10px;min-width:0;border:0;padding:0;margin:24px 0}.rating-filters legend{padding:0;margin-bottom:10px}.rating-filters button{cursor:pointer}.rating-filters button[aria-pressed=true]{background:#181818;color:#f2f0e8;border-color:#181818;box-shadow:inset 0 -3px #ee3924}.favorites-page button:focus-visible,.favorites-page select:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.favorites-nav{display:flex;flex-wrap:wrap;gap:20px;margin:18px 0}.favorite-toggle{margin:16px 0;border:1px solid currentColor;padding:10px 15px;background:transparent;color:inherit;font:inherit;cursor:pointer}.favorite-toggle[aria-pressed=true]{background:#ee3924;color:white;border-color:#ee3924}.favorite-toggle:focus-visible,.favorites-page a:focus-visible,.favorites-page input:focus-visible{outline:3px solid #ee3924;outline-offset:4px}.favorites-status{font-size:14px;overflow-wrap:anywhere}.favorites-page{margin:0;background:#f2f0e8;color:#181818;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}.favorites-page main{max-width:950px;margin:auto;padding:36px}.favorites-page h1{font-size:clamp(36px,7vw,64px);line-height:1.1}.favorites-page a{color:inherit;overflow-wrap:anywhere}.favorites-page input{box-sizing:border-box;max-width:100%;width:100%;padding:14px;background:transparent;border:1px solid #181818;font:inherit}.saved-card{background:white;padding:28px;margin:20px 0;border-top:3px solid #ee3924;overflow-wrap:anywhere}.saved-card h2{margin-top:0}.saved-links{display:flex;gap:20px;flex-wrap:wrap}.favorites-note{border-top:1px solid #181818;padding-top:20px}.favorites-page [hidden]{display:none!important}@media(max-width:640px){.favorites-page main{padding:22px}.saved-card{padding:22px}}@media print{.favorite-toggle,.favorites-nav,.favorites-page input{display:none}}
-#favorites-auth{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0;max-width:100%}#favorites-auth p,#favorites-auth form{flex-basis:100%;margin:0}#favorites-auth form,#favorites-auth label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#favorites-auth input,#favorites-auth button{box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 14px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor}#favorites-auth input{width: min(100%, 320px)}#favorites-auth [hidden]{display:none!important}#favorites-auth :focus-visible{outline:3px solid #ee3924;outline-offset:4px}</style></head>
-<body class="dfn-ui dfn-report dfn-editorial" data-dsn="b-editorial-v1">
-<main class="dfn-shell">
-  <nav class="dfn-mast" aria-label="보고서 탐색">
-    <a class="dfn-brand" href="https://gyungsublee.github.io/design-ui-daily-reports/"><span class="dfn-mark" aria-hidden="true">F.N</span><span>Design<br>Field Notes</span></a>
-    <a class="dfn-control" href="https://gyungsublee.github.io/design-ui-daily-reports/">보고서 목록</a>
-  </nav><nav class="favorites-nav" aria-label="저장 목록"><a href="https://gyungsublee.github.io/design-ui-daily-reports/favorites.html">♥ 즐겨찾기 모아보기</a></nav><p id="favorites-status" class="favorites-status" role="status" aria-live="polite"></p>
-  <header class="dfn-intro">
-    <span class="dfn-eyebrow">FIELD NOTES / 2026.12.12</span>
-    <h1>웹사이트 디자인·UI 일일 보고서</h1>
-    <p class="dfn-muted">전날 수상작을 먼저 살펴보고, 이어서 일반 사례와 실무 적용 포인트를 확인하세요.</p>
-    <p class="report-header-meta">기준 시각(KST): 2026-12-12 09:00 (복원 기준)<br>수집 구간 시작: 2026-12-11 00:00 (확인 가능한 원문 날짜 기준)</p>
-  </header>
-  <section class="report-metrics" aria-label="수집 개요">
+#favorites-auth{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0;max-width:100%}#favorites-auth p,#favorites-auth form{flex-basis:100%;margin:0}#favorites-auth form,#favorites-auth label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#favorites-auth input,#favorites-auth button{box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 14px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor}#favorites-auth input{width: min(100%, 320px)}#favorites-auth [hidden]{display:none!important}#favorites-auth :focus-visible{outline:3px solid #ee3924;outline-offset:4px}</style>
+<link rel="stylesheet" href="/design-ui-daily-reports/assets/ds/editorial-clean-v2.css">
+<script src="/design-ui-daily-reports/assets/ds/editorial-clean-v2.js" defer></script></head>
+<body class="dfn-ui review">
+<a class="dfn-skip" href="#report">본문으로 건너뛰기</a>
+<header class="dfn-shell dfn-mast"><a class="dfn-brand" href="/design-ui-daily-reports/" aria-label="Design Field Notes 리포트 목록"><span class="dfn-mark" aria-hidden="true">F.N</span><span>Design<br>Field Notes</span></a><nav class="review-links" aria-label="리포트 탐색"><a class="dfn-control" href="/design-ui-daily-reports/">리포트 목록</a><a class="dfn-control" href="https://gyungsublee.github.io/design-ui-daily-reports/favorites.html">즐겨찾기</a></nav></header>
+<main id="report" class="dfn-shell">
+<header class="review-intro"><h1>디자인·UI 리포트</h1><time datetime="2026-12-12">2026.12.12</time></header>
+<p id="favorites-status" class="favorites-status" role="status" aria-live="polite"></p>
+<section id="previous-day-awards" class="review-section" aria-labelledby="awards-heading"><header class="review-heading"><h2 id="awards-heading">전날 수상작</h2><time datetime="2026-12-11">2026.12.11</time></header><div class="review-grid review-awards"><article class="review-card card award-card" data-item-id="1" data-case="1" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-1">
+<button type="button" class="dfn-cover review-cover" data-detail="case-1" aria-haspopup="dialog" aria-label="Yehor Herasymenko ’26 상세 보기">
+<span class="dfn-cover-art"><img loading="eager" decoding="auto" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/c795525669d5efb8a73e2817-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/eed9309b92dd1e17838f0462-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/c795525669d5efb8a73e2817-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px" fetchpriority="high"><span class="review-cover-fallback" hidden>Yehor Herasymenko ’26</span></span><span class="dfn-cover-tag dfn-award-tag">전날 수상 · SOTD</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-1" aria-haspopup="dialog">Yehor Herasymenko ’26</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Yehor Herasymenko ’26 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener noreferrer" aria-label="Yehor Herasymenko ’26 Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://herasymenkox.com/" target="_blank" rel="noopener noreferrer" aria-label="Yehor Herasymenko ’26 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Yehor Herasymenko ’26 평가 및 저장"></div></div></div></article><article class="review-card card award-card" data-item-id="2" data-case="2" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-2">
+<button type="button" class="dfn-cover review-cover" data-detail="case-2" aria-haspopup="dialog" aria-label="Latente 상세 보기">
+<span class="dfn-cover-art"><img loading="eager" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/1541a27d7e766c3aaaee057a-1068.webp" alt="" width="1068" height="646" srcset="/design-ui-daily-reports/assets/covers-v2/eaa451c07edf1567c944ccc9-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/1541a27d7e766c3aaaee057a-1068.webp 1068w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Latente</span></span><span class="dfn-cover-tag dfn-award-tag">전날 수상 · WOTD</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-2" aria-haspopup="dialog">Latente</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Latente 외부 링크">
+<a class="review-action" href="https://www.cssdesignawards.com/sites/latente/50777/" target="_blank" rel="noopener noreferrer" aria-label="Latente CSS Design Awards 원문 새 창"><span hidden>CSS Design Awards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://latentelight.com/" target="_blank" rel="noopener noreferrer" aria-label="Latente 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Latente 평가 및 저장"></div></div></div></article></div></section>
+<section id="regular-cases" class="review-section" aria-labelledby="cases-heading"><header class="review-heading"><h2 id="cases-heading">일반 사례</h2><span>8개</span></header><div class="review-grid review-cases"><article class="review-card card regular-card" data-item-id="3" data-case="3" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-3">
+<button type="button" class="dfn-cover review-cover" data-detail="case-3" aria-haspopup="dialog" aria-label="ICOBEN 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/d3afe8f271da4000ecce60d4-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/95c27cdda227409633c07523-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/d3afe8f271da4000ecce60d4-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>ICOBEN</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-3" aria-haspopup="dialog">ICOBEN</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="ICOBEN 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/icoben" target="_blank" rel="noopener noreferrer" aria-label="ICOBEN Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://icoben.es/" target="_blank" rel="noopener noreferrer" aria-label="ICOBEN 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="ICOBEN 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="4" data-case="4" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-4">
+<button type="button" class="dfn-cover review-cover" data-detail="case-4" aria-haspopup="dialog" aria-label="Chetwoods 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/67ac55c873d359f78bc5c637-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/614ae9774b180fab3628b791-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/67ac55c873d359f78bc5c637-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Chetwoods</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-4" aria-haspopup="dialog">Chetwoods</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Chetwoods 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/chetwoods" target="_blank" rel="noopener noreferrer" aria-label="Chetwoods Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://www.chetwoods.com/" target="_blank" rel="noopener noreferrer" aria-label="Chetwoods 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Chetwoods 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="5" data-case="5" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-5">
+<button type="button" class="dfn-cover review-cover" data-detail="case-5" aria-haspopup="dialog" aria-label="Kader Sylla 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/4030f4179d582086555679d9-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/3e36f7d6229f4cb520529359-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/4030f4179d582086555679d9-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Kader Sylla</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-5" aria-haspopup="dialog">Kader Sylla</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Kader Sylla 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/kader-sylla" target="_blank" rel="noopener noreferrer" aria-label="Kader Sylla Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://kikou-kader.com" target="_blank" rel="noopener noreferrer" aria-label="Kader Sylla 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Kader Sylla 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="6" data-case="6" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-6">
+<button type="button" class="dfn-cover review-cover" data-detail="case-6" aria-haspopup="dialog" aria-label="Landgoed van Maurik 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/026bafb36a88e4942aac30bc-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/1c16742f458f665a78271cdc-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/026bafb36a88e4942aac30bc-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Landgoed van Maurik</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-6" aria-haspopup="dialog">Landgoed van Maurik</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Landgoed van Maurik 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/landgoed-van-maurik" target="_blank" rel="noopener noreferrer" aria-label="Landgoed van Maurik Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://landgoedvanmaurik.nl" target="_blank" rel="noopener noreferrer" aria-label="Landgoed van Maurik 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Landgoed van Maurik 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="7" data-case="7" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-7">
+<button type="button" class="dfn-cover review-cover" data-detail="case-7" aria-haspopup="dialog" aria-label="Kocoro Studio 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/c59eafc3ef10cb26e732e872-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/13c84611020bf2c4c85b91c7-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/c59eafc3ef10cb26e732e872-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Kocoro Studio</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-7" aria-haspopup="dialog">Kocoro Studio</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Kocoro Studio 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/kocoro-studio" target="_blank" rel="noopener noreferrer" aria-label="Kocoro Studio Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://kocoro.co" target="_blank" rel="noopener noreferrer" aria-label="Kocoro Studio 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Kocoro Studio 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="8" data-case="8" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-8">
+<button type="button" class="dfn-cover review-cover" data-detail="case-8" aria-haspopup="dialog" aria-label="Cal.com 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/9ea3b3557707b75f20bfc61e-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/c8ed8e9f1a32408331d21e10-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/9ea3b3557707b75f20bfc61e-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Cal.com</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-8" aria-haspopup="dialog">Cal.com</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Cal.com 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/cal-com-2" target="_blank" rel="noopener noreferrer" aria-label="Cal.com Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://cal.com/" target="_blank" rel="noopener noreferrer" aria-label="Cal.com 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Cal.com 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="9" data-case="9" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-9">
+<button type="button" class="dfn-cover review-cover" data-detail="case-9" aria-haspopup="dialog" aria-label="niceunderground 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/549157b0fa29dd27f9decded-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/f79a94d2d44ea09f91e59677-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/549157b0fa29dd27f9decded-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>niceunderground</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-9" aria-haspopup="dialog">niceunderground</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="niceunderground 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/niceunderground" target="_blank" rel="noopener noreferrer" aria-label="niceunderground Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://niceunderground.xyz/" target="_blank" rel="noopener noreferrer" aria-label="niceunderground 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="niceunderground 평가 및 저장"></div></div></div></article><article class="review-card card regular-card" data-item-id="10" data-case="10" data-date="2026-12-11" data-case-date="2026-12-11" id="case-details-10">
+<button type="button" class="dfn-cover review-cover" data-detail="case-10" aria-haspopup="dialog" aria-label="Intercomm Foods 상세 보기">
+<span class="dfn-cover-art"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="/design-ui-daily-reports/assets/covers-v2/b9ff5ea9a5f2d06c43e2a5bc-1120.webp" alt="" width="1120" height="840" srcset="/design-ui-daily-reports/assets/covers-v2/f0ebe0a606655960e5f9b09f-480.webp 480w, /design-ui-daily-reports/assets/covers-v2/b9ff5ea9a5f2d06c43e2a5bc-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 50px), (max-width: 1384px) calc((100vw - 140px) / 2), 596px"><span class="review-cover-fallback" hidden>Intercomm Foods</span></span><span class="dfn-cover-cta" aria-hidden="true">상세 보기</span></button>
+<div class="review-body"><h2 class="dfn-card-title"><button type="button" class="review-title" data-detail="case-10" aria-haspopup="dialog">Intercomm Foods</button></h2>
+<div class="review-actions"><div class="review-links reference-links" aria-label="Intercomm Foods 외부 링크">
+<a class="review-action" href="https://www.awwwards.com/sites/intercomm-foods" target="_blank" rel="noopener noreferrer" aria-label="Intercomm Foods Awwwards 원문 새 창"><span hidden>Awwwards </span>원문 <span aria-hidden="true">↗</span></a>
+<a class="review-action review-visit visit-link" href="https://intercomm.gr" target="_blank" rel="noopener noreferrer" aria-label="Intercomm Foods 실제 사이트 새 창">실제 사이트 <span aria-hidden="true">↗</span></a></div>
+<div class="review-personal" aria-label="Intercomm Foods 평가 및 저장"></div></div></div></article></div></section>
+<footer class="review-heading"><button class="review-title" type="button" data-detail="report-method" aria-haspopup="dialog">수집 기준 및 출처</button></footer>
+</main>
+<dialog id="review-dialog" aria-labelledby="review-dialog-title">
+<div class="review-dialog-layout"><header class="review-dialog-header"><h2 id="review-dialog-title"></h2><button class="review-close" type="button" aria-label="상세 닫기" autofocus>×</button></header>
+<div class="review-dialog-content"></div></div></dialog>
+<template id="case-1"><p class="review-dialog-meta" data-title="Yehor Herasymenko ’26">Awwwards · 수상일 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">수상작의 화면·탐색 구조</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 프로젝트 목차는 익숙하게 유지하고, 제목의 타이포 한 요소에만 실험을 집중하세요.</p><p>개성을 보여주는 요소와 작업을 빨리 찾는 탐색 문법을 분리할 수 있습니다.</p><div class="report-tags tags"><span>Awwwards</span><span>전날 수상</span></div><p class="report-meta">공식 목록과 상세 확인 · 연결 사이트 HTTP 응답 확인 · 실제 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 01 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">디지털 디자이너 Yehor Herasymenko의 2026년 포트폴리오입니다.</p></section><section><h3>출처 및 검증</h3><p class="award-date report-meta">수상일 2026-12-11 · Awwwards SOTD</p><p class="report-meta">Awwwards · 2026-12-11 · 전날 심사 수상일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://herasymenkox.com/ </small></section></template><template id="case-2"><p class="review-dialog-meta" data-title="Latente">CSS Design Awards · 수상일 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">수상작의 화면·탐색 구조</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 같은 시점으로 촬영한 낮·밤 사진을 토글로 제공하고, 활성 시간도 글자로 표시하세요.</p><p>비교 구도를 유지하니 시선이 제품 위치보다 조명 변화에 집중합니다.</p><div class="report-tags tags"><span>CSS Design Awards</span><span>전날 수상</span></div><p class="report-meta">공식 목록과 상세 확인 · 연결 사이트 HTTP 응답 확인 · 실제 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 02 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">포르투 조명 브랜드가 같은 제품을 14:00과 22:00 상태로 비교해 보여줍니다.</p></section><section><h3>출처 및 검증</h3><p class="award-date report-meta">수상일 2026-12-11 · CSS Design Awards WOTD</p><p class="report-meta">CSS Design Awards · 2026-12-11 · 전날 심사 수상일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.cssdesignawards.com/sites/latente/50777/" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://latentelight.com/ </small></section></template><template id="case-3"><p class="review-dialog-meta" data-title="ICOBEN">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">이미지 중심 브랜딩과 규격 검토에 필요한 정보는 한 카드 안에서 나뉠 수 있습니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 제품 카드에서 소재·치수·도면 링크를 시각 이미지와 별개로 정렬하세요.</p><p>이미지 중심 브랜딩과 규격 검토에 필요한 정보는 한 카드 안에서 나뉠 수 있습니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 03 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">건축가와 설계자를 대상으로 주방 설비의 아이덴티티·카탈로그를 재정리했습니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/icoben" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://icoben.es/ </small></section></template><template id="case-4"><p class="review-dialog-meta" data-title="Chetwoods">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">큰 제목이 시선을 끌면 그 다음엔 자료를 좁힐 방법이 필요합니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 프로젝트를 유형과 연도로 여과하고 같은 카드 제목을 결과에서도 유지하세요.</p><p>큰 제목이 시선을 끌면 그 다음엔 자료를 좁힐 방법이 필요합니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 04 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">건축사무소가 약 35년 작업과 인사이트를 헤드라인·색·구성으로 보여줍니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/chetwoods" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://www.chetwoods.com/ </small></section></template><template id="case-5"><p class="review-dialog-meta" data-title="Kader Sylla">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">스케이트 문화의 동적 입구가 매력적이어도 조작법은 하나에 의존하면 안 됩니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 길게 눌러 입장하는 버튼에 일반 클릭과 키보드 엔터 대안을 제공하세요.</p><p>스케이트 문화의 동적 입구가 매력적이어도 조작법은 하나에 의존하면 안 됩니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 05 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">LA 스케이트보더의 사진·영상과 시그니처 신발 이야기를 묶은 사이트입니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/kader-sylla" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://kikou-kader.com </small></section></template><template id="case-6"><p class="review-dialog-meta" data-title="Landgoed van Maurik">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">분양에 필요한 정보와 인터랙션이 같은 판단 과정을 지원합니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 지도와 사진 비교에 바로 진입하도록 두고 모션 감소 설정에서도 내용을 유지하세요.</p><p>분양에 필요한 정보와 인터랙션이 같은 판단 과정을 지원합니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 06 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">옛 벽돌 공장 부지를 지도와 전후 비교 화면으로 소개합니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/landgoed-van-maurik" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://landgoedvanmaurik.nl </small></section></template><template id="case-7"><p class="review-dialog-meta" data-title="Kocoro Studio">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">범위를 넓게 제시할수록 어떤 상황에서 어느 서비스를 쓰는지 설명해야 합니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 각 서비스에 고객 문제 한 줄과 검증된 사례 링크 하나를 짝지으세요.</p><p>범위를 넓게 제시할수록 어떤 상황에서 어느 서비스를 쓰는지 설명해야 합니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 07 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">스페인 스튜디오가 성장 전략·웹디자인·AI 컨설팅을 소개합니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/kocoro-studio" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://kocoro.co </small></section></template><template id="case-8"><p class="review-dialog-meta" data-title="Cal.com">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">시간대와 슬롯 선택처럼 마지막 화면에서 생기는 불확실성을 데모부터 풀 수 있습니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 시간대 변환 결과와 사용 가능한 슬롯을 데모 첫 화면에서 함께 보여주세요.</p><p>시간대와 슬롯 선택처럼 마지막 화면에서 생기는 불확실성을 데모부터 풀 수 있습니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 08 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">예약 링크·라우팅·리마인더를 제공하는 일정 관리 서비스의 웹사이트입니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/cal-com-2" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://cal.com/ </small></section></template><template id="case-9"><p class="review-dialog-meta" data-title="niceunderground">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">목록 형식까지 작업 세계관의 일부가 될 수 있지만 작품별 사실을 찾을 길은 필요합니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 작품 상세에는 연도·규칙·재료를 같은 위치에 두고 정적 목록을 제공하세요.</p><p>목록 형식까지 작업 세계관의 일부가 될 수 있지만 작품별 사실을 찾을 길은 필요합니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 09 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">뉴미디어 작가의 작업을 포트폴리오 자체의 시각 구성에 담았습니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/niceunderground" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://niceunderground.xyz/ </small></section></template><template id="case-10"><p class="review-dialog-meta" data-title="Intercomm Foods">Awwwards · 2026.12.11</p><section><h3>관찰</h3><p class="report-angle">기업 규모와 제품별 고유 특징을 한 장의 사진에 맡기지 않는 설계가 유용합니다.</p></section><section><h3>실무 적용·해석 및 검증 범위</h3><p><strong>실무 적용</strong> 사진 옆에 원산지와 공급 형태를 두고 제품군별 탐색 순서를 일관되게 맞추세요.</p><p>기업 규모와 제품별 고유 특징을 한 장의 사진에 맡기지 않는 설계가 유용합니다.</p><div class="report-tags tags"><span>Awwwards</span><span>후보</span></div><p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
+      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
+      사례 10 · 선정 번호이며 순위가 아닙니다.</p></section><section><h3>참고</h3><p class="report-excerpt">올리브와 과일 제품군을 미니멀한 구조로 소개하는 식품 업체 사이트입니다.</p></section><section><h3>출처 및 검증</h3><p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/intercomm-foods" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p><small class="reference-address">https://intercomm.gr </small></section></template>
+<template id="report-method"><p class="review-dialog-meta" data-title="수집 기준 및 출처">2026.12.12</p><section><h3>보고 기준</h3><p class="report-header-meta">기준 시각(KST): 2026-12-12 09:00 (복원 기준)<br>수집 구간 시작: 2026-12-11 00:00 (확인 가능한 원문 날짜 기준)</p><section class="report-metrics" aria-label="수집 개요">
     <p>수상작 2개 · 일반 사례 8개 · 합계 10개</p>
     <p>선정 목표 대비 0개 부족 · 최종 출처 2곳</p>
     <p>실제 화면·상호작용: 미검증</p>
-  </section>
-  <section id="previous-day-awards" class="report-section awards-section editorial-awards" aria-labelledby="awards-heading">
-    <div class="dfn-eyebrow">PREVIOUS DAY / AWARD WINNERS</div>
-    <h2 id="awards-heading">전날 수상작</h2>
-    <p class="awards-intro">2026-12-11 수상일 기준 · Awwwards SOTD / CSS Design Awards WOTD<br>서로 다른 어워드의 수상작이며 통합 순위가 아닙니다.</p>
-    <div class="award-grid dfn-grid editorial-feature" data-feature-count="2"><article class="card award-card" data-item-id="1" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-1" data-case-detail="case-details-1" aria-label="Yehor Herasymenko ’26 전날 수상 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-1" aria-hidden="true"><span class="report-cover-label">Yehor Herasymenko ’26</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="eager" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/10/6ad7536ac33ae426369435.png" alt=""></span>
-    <span class="dfn-cover-tag dfn-award-tag">전날 수상 · SOTD</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Yehor Herasymenko ’26</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 전날 심사 수상일</p>
-    <p class="award-date report-meta">수상일 2026-12-11 · Awwwards SOTD</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">수상작의 화면·탐색 구조</p>
-    <p class="report-excerpt">디지털 디자이너 Yehor Herasymenko의 2026년 포트폴리오입니다.</p>
-  </div>
-  <details id="case-details-1" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 프로젝트 목차는 익숙하게 유지하고, 제목의 타이포 한 요소에만 실험을 집중하세요.</p>
-    <p>개성을 보여주는 요소와 작업을 빨리 찾는 탐색 문법을 분리할 수 있습니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>전날 수상</span></div>
-    <p class="report-meta">공식 목록과 상세 확인 · 연결 사이트 HTTP 응답 확인 · 실제 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 01 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/yehor-herasymenko-26" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://herasymenkox.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://herasymenkox.com/ </small>
-  </footer>
-</article><article class="card award-card" data-item-id="2" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-2" data-case-detail="case-details-2" aria-label="Latente 전날 수상 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-2" aria-hidden="true"><span class="report-cover-label">Latente</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="eager" decoding="async" referrerpolicy="no-referrer" src="https://www.cssdesignawards.com/cdasites/2026/202611/20261115092652.jpg" alt=""></span>
-    <span class="dfn-cover-tag dfn-award-tag">전날 수상 · WOTD</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Latente</h2>
-    <p class="report-meta">CSS Design Awards · 2026-12-11 · 전날 심사 수상일</p>
-    <p class="award-date report-meta">수상일 2026-12-11 · CSS Design Awards WOTD</p><p class="report-meta report-cover-credit">이미지: <a href="https://www.cssdesignawards.com/sites/latente/50777/" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">수상작의 화면·탐색 구조</p>
-    <p class="report-excerpt">포르투 조명 브랜드가 같은 제품을 14:00과 22:00 상태로 비교해 보여줍니다.</p>
-  </div>
-  <details id="case-details-2" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 같은 시점으로 촬영한 낮·밤 사진을 토글로 제공하고, 활성 시간도 글자로 표시하세요.</p>
-    <p>비교 구도를 유지하니 시선이 제품 위치보다 조명 변화에 집중합니다.</p>
-    <div class="report-tags tags"><span>CSS Design Awards</span><span>전날 수상</span></div>
-    <p class="report-meta">공식 목록과 상세 확인 · 연결 사이트 HTTP 응답 확인 · 실제 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 02 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.cssdesignawards.com/sites/latente/50777/" target="_blank" rel="noopener">CSS Design Awards 원문 ↗</a>
-      <a class="visit-link" href="https://latentelight.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://latentelight.com/ </small>
-  </footer>
-</article></div><div class="award-status"><p>Awwwards: 2026-12-11 Site of the Day를 공식 목록과 상세 페이지에서 대조했습니다.</p><p>CSS Design Awards: 2026-12-11 Website of the Day를 공식 목록과 상세 페이지에서 대조했습니다.</p></div>
-  </section><section id="regular-cases" class="report-section" aria-labelledby="regular-heading">
-   <div class="dfn-eyebrow">CURATED REFERENCES</div>
-   <h2 id="regular-heading">일반 큐레이션 사례</h2>
-   <p class="report-section-intro dfn-muted">수상작과 구분해 읽는 후보·신규 등록 사례 8개</p>
-   <div class="dfn-toolbar" aria-label="일반 사례 날짜 필터"><button type="button" class="dfn-control" data-filter="all" aria-pressed="true">전체</button><button type="button" class="dfn-control" data-filter="2026-12-11" aria-pressed="false">2026-12-11 큐레이션</button><span id="count" aria-live="polite">8개 사례</span></div>
-   <div class="cards dfn-grid editorial-cases"><article class="card regular-card" data-item-id="3" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-3" data-case-detail="case-details-3" aria-label="ICOBEN 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-3" aria-hidden="true"><span class="report-cover-label">ICOBEN</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b07093fe59bd790586333.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">ICOBEN</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/icoben" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">이미지 중심 브랜딩과 규격 검토에 필요한 정보는 한 카드 안에서 나뉠 수 있습니다.</p>
-    <p class="report-excerpt">건축가와 설계자를 대상으로 주방 설비의 아이덴티티·카탈로그를 재정리했습니다.</p>
-  </div>
-  <details id="case-details-3" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 제품 카드에서 소재·치수·도면 링크를 시각 이미지와 별개로 정렬하세요.</p>
-    <p>이미지 중심 브랜딩과 규격 검토에 필요한 정보는 한 카드 안에서 나뉠 수 있습니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 03 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/icoben" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://icoben.es/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://icoben.es/ </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="4" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-4" data-case-detail="case-details-4" aria-label="Chetwoods 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-0" aria-hidden="true"><span class="report-cover-label">Chetwoods</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b06f61076fdf991919803.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Chetwoods</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/chetwoods" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">큰 제목이 시선을 끌면 그 다음엔 자료를 좁힐 방법이 필요합니다.</p>
-    <p class="report-excerpt">건축사무소가 약 35년 작업과 인사이트를 헤드라인·색·구성으로 보여줍니다.</p>
-  </div>
-  <details id="case-details-4" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 프로젝트를 유형과 연도로 여과하고 같은 카드 제목을 결과에서도 유지하세요.</p>
-    <p>큰 제목이 시선을 끌면 그 다음엔 자료를 좁힐 방법이 필요합니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 04 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/chetwoods" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://www.chetwoods.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://www.chetwoods.com/ </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="5" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-5" data-case-detail="case-details-5" aria-label="Kader Sylla 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-1" aria-hidden="true"><span class="report-cover-label">Kader Sylla</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b070c17599ec857370462.png" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Kader Sylla</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/kader-sylla" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">스케이트 문화의 동적 입구가 매력적이어도 조작법은 하나에 의존하면 안 됩니다.</p>
-    <p class="report-excerpt">LA 스케이트보더의 사진·영상과 시그니처 신발 이야기를 묶은 사이트입니다.</p>
-  </div>
-  <details id="case-details-5" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 길게 눌러 입장하는 버튼에 일반 클릭과 키보드 엔터 대안을 제공하세요.</p>
-    <p>스케이트 문화의 동적 입구가 매력적이어도 조작법은 하나에 의존하면 안 됩니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 05 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/kader-sylla" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://kikou-kader.com" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://kikou-kader.com </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="6" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-6" data-case-detail="case-details-6" aria-label="Landgoed van Maurik 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-2" aria-hidden="true"><span class="report-cover-label">Landgoed van Maurik</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b06ef68649fa470131463.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Landgoed van Maurik</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/landgoed-van-maurik" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">분양에 필요한 정보와 인터랙션이 같은 판단 과정을 지원합니다.</p>
-    <p class="report-excerpt">옛 벽돌 공장 부지를 지도와 전후 비교 화면으로 소개합니다.</p>
-  </div>
-  <details id="case-details-6" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 지도와 사진 비교에 바로 진입하도록 두고 모션 감소 설정에서도 내용을 유지하세요.</p>
-    <p>분양에 필요한 정보와 인터랙션이 같은 판단 과정을 지원합니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 06 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/landgoed-van-maurik" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://landgoedvanmaurik.nl" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://landgoedvanmaurik.nl </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="7" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-7" data-case-detail="case-details-7" aria-label="Kocoro Studio 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-3" aria-hidden="true"><span class="report-cover-label">Kocoro Studio</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b06c5814b086111830500.png" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Kocoro Studio</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/kocoro-studio" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">범위를 넓게 제시할수록 어떤 상황에서 어느 서비스를 쓰는지 설명해야 합니다.</p>
-    <p class="report-excerpt">스페인 스튜디오가 성장 전략·웹디자인·AI 컨설팅을 소개합니다.</p>
-  </div>
-  <details id="case-details-7" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 각 서비스에 고객 문제 한 줄과 검증된 사례 링크 하나를 짝지으세요.</p>
-    <p>범위를 넓게 제시할수록 어떤 상황에서 어느 서비스를 쓰는지 설명해야 합니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 07 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/kocoro-studio" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://kocoro.co" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://kocoro.co </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="8" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-8" data-case-detail="case-details-8" aria-label="Cal.com 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-0" aria-hidden="true"><span class="report-cover-label">Cal.com</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b07c5cc90d92803472548.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Cal.com</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/cal-com-2" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">시간대와 슬롯 선택처럼 마지막 화면에서 생기는 불확실성을 데모부터 풀 수 있습니다.</p>
-    <p class="report-excerpt">예약 링크·라우팅·리마인더를 제공하는 일정 관리 서비스의 웹사이트입니다.</p>
-  </div>
-  <details id="case-details-8" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 시간대 변환 결과와 사용 가능한 슬롯을 데모 첫 화면에서 함께 보여주세요.</p>
-    <p>시간대와 슬롯 선택처럼 마지막 화면에서 생기는 불확실성을 데모부터 풀 수 있습니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 08 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/cal-com-2" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://cal.com/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://cal.com/ </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="9" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-9" data-case-detail="case-details-9" aria-label="niceunderground 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-1" aria-hidden="true"><span class="report-cover-label">niceunderground</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b0618c3189f9997093482.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">niceunderground</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/niceunderground" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">목록 형식까지 작업 세계관의 일부가 될 수 있지만 작품별 사실을 찾을 길은 필요합니다.</p>
-    <p class="report-excerpt">뉴미디어 작가의 작업을 포트폴리오 자체의 시각 구성에 담았습니다.</p>
-  </div>
-  <details id="case-details-9" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 작품 상세에는 연도·규칙·재료를 같은 위치에 두고 정적 목록을 제공하세요.</p>
-    <p>목록 형식까지 작업 세계관의 일부가 될 수 있지만 작품별 사실을 찾을 길은 필요합니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 09 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/niceunderground" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://niceunderground.xyz/" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://niceunderground.xyz/ </small>
-  </footer>
-</article><article class="card regular-card" data-item-id="10" data-visual-kind="award-preview" data-date="2026-12-11">
-  <a class="dfn-cover" href="#case-details-10" data-case-detail="case-details-10" aria-label="Intercomm Foods 상세 보기">
-    <span class="dfn-cover-art report-cover-art report-cover-2" aria-hidden="true"><span class="report-cover-label">Intercomm Foods</span><span class="report-cover-note">타이포그래피 표지 · 실제 화면 아님</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://assets.awwwards.com/awards/submissions/2026/11/6b05973aedfe9872950544.jpg" alt=""></span>
-    <span class="dfn-cover-tag">일반 사례</span><span class="dfn-cover-cta" aria-hidden="true">상세 보기 <span>↗</span></span>
-  </a>
-  <div class="report-card-head">
-    <h2 class="dfn-card-title">Intercomm Foods</h2>
-    <p class="report-meta">Awwwards · 2026-12-11 · 후보 등록일</p>
-    <p class="report-meta report-cover-credit">이미지: <a href="https://www.awwwards.com/sites/intercomm-foods" target="_blank" rel="noopener noreferrer">공식 출품 이미지</a></p>
-    <p class="report-angle">기업 규모와 제품별 고유 특징을 한 장의 사진에 맡기지 않는 설계가 유용합니다.</p>
-    <p class="report-excerpt">올리브와 과일 제품군을 미니멀한 구조로 소개하는 식품 업체 사이트입니다.</p>
-  </div>
-  <details id="case-details-10" class="report-detail">
-    <summary>실무 적용·해석 및 검증 범위</summary>
-    <p><strong>실무 적용</strong> 사진 옆에 원산지와 공급 형태를 두고 제품군별 탐색 순서를 일관되게 맞추세요.</p>
-    <p>기업 규모와 제품별 고유 특징을 한 장의 사진에 맡기지 않는 설계가 유용합니다.</p>
-    <div class="report-tags tags"><span>Awwwards</span><span>후보</span></div>
-    <p class="report-meta">공식 원문·실제 사이트 링크 확인 · 화면 조작과 모바일은 미검증<br>
-      수집 시각: 2026-12-13T20:46:45+09:00<br>제작·출시일: 불명<br>
-      사례 10 · 선정 번호이며 순위가 아닙니다.</p>
-  </details>
-  <footer class="report-card-foot">
-    <div class="reference-links">
-      <a href="https://www.awwwards.com/sites/intercomm-foods" target="_blank" rel="noopener">Awwwards 원문 ↗</a>
-      <a class="visit-link" href="https://intercomm.gr" target="_blank" rel="noopener">실제 레퍼런스 방문 ↗</a>
-    </div>
-    <small class="reference-address">https://intercomm.gr </small>
-  </footer>
-</article></div>
-   <div class="page-controls" hidden><button type="button" class="dfn-control" id="prev">이전</button><span id="position" aria-live="polite"></span><button type="button" class="dfn-control" id="next">다음</button></div>
- </section>
-  <aside class="report-method" aria-label="선정 기준과 수집 한계">
+  </section><p class="awards-intro">2026-12-11 수상일 기준 · Awwwards SOTD / CSS Design Awards WOTD<br>서로 다른 어워드의 수상작이며 통합 순위가 아닙니다.</p><div class="award-status"><p>Awwwards: 2026-12-11 Site of the Day를 공식 목록과 상세 페이지에서 대조했습니다.</p><p>CSS Design Awards: 2026-12-11 Website of the Day를 공식 목록과 상세 페이지에서 대조했습니다.</p></div><aside class="report-method" aria-label="선정 기준과 수집 한계">
     <strong>선정 기준과 수집 한계</strong>
     <p>12월 13일 소급 복원판입니다. 보고서 날짜 이후 공개된 자료는 넣지 않았습니다. 공식 기록에 명시된 전날 수상작과 당시 후보·큐레이션을 구분하고, 출시일은 별도로 확인되지 않으면 불명으로 둡니다.</p><ul><li>당시 실행 기록을 새로 만든 것이 아닙니다. 아래 수집 시간은 복원 작업 중 실제 확인한 시각입니다.</li><li>공식 상세 페이지와 연결 주소의 공개 응답을 확인했습니다. 별도 표시가 없는 한 화면 렌더링·모바일·조작 동작은 미검증입니다.</li></ul>
     <strong>출처별 수집 상태</strong><ul><li>Awwwards · 공식 원문 확인 — 각 사례의 원문과 실제 사이트 링크를 아래 카드에 분리해 표기했습니다.</li><li>CSS Design Awards · 공식 원문 확인 — 각 사례의 원문과 실제 사이트 링크를 아래 카드에 분리해 표기했습니다.</li></ul>
     <p>실제 레퍼런스 주소는 출처의 Visit Site 링크를 기준으로 확인했습니다. 브랜드 공식 사이트가 아닌 사례·제작사 호스팅 주소일 수 있습니다.</p>
-  </aside>
-</main>
-<script>
-(() => {
-  const cards = Array.from(document.querySelectorAll('.regular-card'));
-  const filters = Array.from(document.querySelectorAll('[data-filter]'));
-  const pageSize = 12;
-  const controls = document.querySelector('.page-controls');
-  const previous = document.querySelector('#prev'), next = document.querySelector('#next');
-  let filter = 'all', page = 0;
-  function render() {
-    const matching = cards.filter(card => filter === 'all' || card.dataset.date === filter);
-    const pageCount = Math.ceil(matching.length / pageSize);
-    page = Math.min(page, Math.max(0, pageCount - 1));
-    const displayed = new Set(matching.slice(page * pageSize, (page + 1) * pageSize));
-    cards.forEach(card => { card.hidden = !displayed.has(card); });
-    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
-    document.querySelector('#count').textContent = matching.length + '개 사례';
-    document.querySelector('#position').textContent = (pageCount ? page + 1 : 0) + ' / ' + pageCount;
-    previous.disabled = page <= 0;
-    next.disabled = page + 1 >= pageCount;
-    controls.hidden = pageCount < 2;
-  }
-  filters.forEach(button => button.addEventListener('click', () => {filter = button.dataset.filter; page = 0; render();}));
-  previous.addEventListener('click', () => { page = Math.max(0, page - 1); render(); });
-  next.addEventListener('click', () => { page += 1; render(); });
-  document.querySelectorAll('[data-case-detail]').forEach(link => link.addEventListener('click', event => {
-    if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const details = document.getElementById(link.dataset.caseDetail);
-    if (!details) return;
-    event.preventDefault();
-    details.open = true;
-    details.querySelector('summary').focus({preventScroll:true});
-    details.scrollIntoView({block:'nearest',behavior:'instant'});
-  }));
-  document.querySelectorAll('.report-cover-art img').forEach(image => {
-    const hide = () => { image.hidden = true; };
-    image.addEventListener('error', hide, {once:true});
-    if (image.complete && !image.naturalWidth) hide();
-  });
-  render();
-})();
-</script>
+  </aside></section></template>
 <script id="design-favorites-config" type="application/json">{"report_url": "https://gyungsublee.github.io/design-ui-daily-reports/reports/2026-12-12.html", "report_date": "2026-12-12", "auth_redirect": "https://gyungsublee.github.io/design-ui-daily-reports/favorites.html", "supabase": {"url": "https://vhyuknllkthzwlmsmheo.supabase.co", "publishable_key": "sb_publishable_3OPQHVrwaM4i2jG9XQcZkw_fDYui_rp"}}</script><script id="design-favorites-script">(() => {
 'use strict';
 const KEY = 'design-field-notes:favorites:v1';
@@ -727,5 +406,5 @@ for (const button of filters) button.addEventListener('click',() => { ratingFilt
 if (sort) sort.addEventListener('change',render);
 window.addEventListener('storage',event => { if (!cloudMode && (event.key === KEY || event.key === null)) { status.textContent = ''; read(); render(); } });
 initializeCloud();
-})();</script></body>
-</html>
+})();</script>
+</body></html>

@@ -90,3 +90,5 @@
 }
 .favorites-page .saved-cover-stamp small { font:500 11px/1.35 var(--dfn-font);color:#e9e9e9; }
 .favorites-page .saved-cover .dfn-cover-art img { position:absolute;inset:0; }
+
+.favorites-page .saved-cover :is(.saved-cover-stamp,img)[hidden] { display:none!important; }
